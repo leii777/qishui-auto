@@ -94,10 +94,10 @@ public class FloatingBubble {
                                 try { wm.updateViewLayout(root, lp); } catch (Throwable ignored) {}
                                 return true;
                             case MotionEvent.ACTION_UP:
-                                int dx = (int) Math.abs(e.getRawX() - downRawX);
-                                int dy = (int) Math.abs(e.getRawY() - downRawY);
+                                int absDx = (int) Math.abs(e.getRawX() - downRawX);
+                                int absDy = (int) Math.abs(e.getRawY() - downRawY);
                                 long dur = System.currentTimeMillis() - downTs;
-                                if (dx < 12 && dy < 12) {
+                                if (absDx < 12 && absDy < 12) {
                                     if (dur > 650) onHide.run();
                                     else onToggle.run();
                                 }
